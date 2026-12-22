@@ -1,15 +1,20 @@
+/* =========================================================
+   Tema "Pop colorato"
+   ========================================================= */
+
 /* Variabili CSS: colori e misure in un unico punto */
 :root {
-  --color-primary: #ff6600;
-  --color-primary-dark: #e05a00;
-  --color-bg: #f6f6ef;
+  --color-bg: #fff8f0;
   --color-card: #ffffff;
-  --color-text: #222222;
-  --color-muted: #6b6b6b;
-  --color-error-bg: #fdecea;
-  --color-error-text: #a12622;
-  --radius: 10px;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-link: #6366f1;
+  --color-error-bg: #fee2e2;
+  --color-error-text: #b91c1c;
+  --gradient: linear-gradient(120deg, #14b8a6, #6366f1 50%, #ec4899);
+  --radius: 18px;
+  --shadow: 0 4px 14px rgba(31, 41, 55, 0.08);
+  --shadow-hover: 0 14px 28px -8px rgba(31, 41, 55, 0.22);
 }
 
 *,
@@ -25,8 +30,11 @@ body {
   flex-direction: column;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
-  background: var(--color-bg);
   color: var(--color-text);
+  background:
+    radial-gradient(circle at 15% 30%, rgba(20, 184, 166, 0.1), transparent 35%),
+    radial-gradient(circle at 85% 60%, rgba(139, 92, 246, 0.1), transparent 35%),
+    var(--color-bg);
 }
 
 /* ---------- Header ---------- */
@@ -35,78 +43,139 @@ body {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  padding: 1.5rem 1rem;
-  background: var(--color-primary);
+  padding: 2.5rem 1rem 4rem; /* spazio in basso: le card si sovrappongono all'header */
   color: #fff;
+  background: var(--gradient);
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.5);
 }
 
 .header__logo {
-  border-radius: 10px;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
 }
 
 .header__title {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .header__subtitle {
   margin: 0;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 /* ---------- Contenuto ---------- */
 .container {
   flex: 1;
   width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 1.5rem 1rem;
+  max-width: 1040px;
+  margin: -2.2rem auto 0; /* margine negativo: la griglia "sale" sopra l'header */
+  padding: 0 1rem 1.5rem;
 }
 
+/* Griglia responsive: tante colonne quante ne stanno, ognuna larga almeno 300px.
+   min(300px, 100%) evita che la card esca dallo schermo sui telefoni molto stretti. */
 .news-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1.4rem 1.1rem;
+  counter-reset: news; /* contatore CSS per numerare le news */
 }
 
+/* Un colore diverso a rotazione ogni 4 card, scelto con :nth-child.
+   Ogni card ridefinisce le stesse variabili, usate poi dagli stili sotto. */
+.news-card:nth-child(4n + 1) { --accent: #ef4444; --soft: #fee2e2; --ink: #b91c1c; }
+.news-card:nth-child(4n + 2) { --accent: #14b8a6; --soft: #ccfbf1; --ink: #0f766e; }
+.news-card:nth-child(4n + 3) { --accent: #8b5cf6; --soft: #ede9fe; --ink: #6d28d9; }
+.news-card:nth-child(4n + 4) { --accent: #f59e0b; --soft: #fef3c7; --ink: #b45309; }
+
 .news-card {
-  padding: 1rem 1.25rem;
+  counter-increment: news;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.4rem 1.3rem 1.1rem;
   background: var(--color-card);
+  border-top: 6px solid var(--accent);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  border-left: 4px solid var(--color-primary);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Bollino con il numero della news, generato dal contatore CSS */
+.news-card::before {
+  content: counter(news);
+  position: absolute;
+  top: -18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 10px rgba(31, 41, 55, 0.2);
+}
+
+.news-card:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: var(--shadow-hover);
 }
 
 .news-card__title {
-  font-size: 1.05rem;
-  font-weight: 600;
+  padding-right: 1.5rem; /* lascia spazio al bollino */
+  font-size: 1.08rem;
+  font-weight: 700;
   color: var(--color-text);
   text-decoration: none;
 }
 
 .news-card__title:hover,
 .news-card__title:focus-visible {
-  color: var(--color-primary);
+  color: var(--ink);
   text-decoration: underline;
 }
 
 .news-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin: 0.35rem 0 0;
-  font-size: 0.875rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.news-card__domain {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.news-card__date {
   color: var(--color-muted);
+}
+
+.news-card__date::before {
+  content: '📅 ';
 }
 
 /* ---------- Messaggi ---------- */
 .message {
-  margin: 1.25rem 0 0;
-  padding: 0.75rem 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0.8rem 1rem;
   border-radius: var(--radius);
   text-align: center;
 }
@@ -118,35 +187,40 @@ body {
 .message--error {
   background: var(--color-error-bg);
   color: var(--color-error-text);
+  font-weight: 600;
 }
 
 /* ---------- Pulsante ---------- */
 .actions {
   display: flex;
   justify-content: center;
-  margin-top: 1.5rem;
+  margin-top: 2.2rem;
 }
 
 .button {
-  min-width: 160px;
-  padding: 0.75rem 1.5rem;
+  min-width: 200px;
+  padding: 0.9rem 2rem;
   font: inherit;
-  font-weight: 600;
+  font-size: 1.02rem;
+  font-weight: 800;
   color: #fff;
-  background: var(--color-primary);
+  background: var(--gradient);
+  background-size: 200% 100%; /* gradiente più largo del pulsante: all'hover si sposta */
   border: none;
-  border-radius: var(--radius);
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.6);
+  transition: background-position 0.4s, transform 0.2s;
 }
 
 .button:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background-position: 100% 0;
+  transform: translateY(-2px) scale(1.02);
 }
 
 .button:focus-visible {
   outline: 3px solid var(--color-text);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .button:disabled {
@@ -161,14 +235,14 @@ body {
 
 /* ---------- Footer ---------- */
 .footer {
-  padding: 1rem;
+  padding: 1.5rem 1rem;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--color-muted);
 }
 
 .footer a {
-  color: inherit;
+  color: var(--color-link);
 }
 
 /* ---------- Schermi piccoli ---------- */
@@ -176,10 +250,11 @@ body {
   .header {
     flex-direction: column;
     text-align: center;
+    border-radius: 0 0 28px 28px;
   }
 
   .header__title {
-    font-size: 1.4rem;
+    font-size: 1.8rem;
   }
 
   .button {
