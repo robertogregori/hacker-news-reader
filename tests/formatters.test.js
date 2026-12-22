@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatDate, normalizeStory, HN_ITEM_URL } from '../js/utils/formatters.js';
+import { formatDate, getDomain, normalizeStory, HN_ITEM_URL } from '../js/utils/formatters.js';
 
 // Fuso orario fisso: così i test danno lo stesso risultato su qualsiasi computer.
 const UTC = { timeZone: 'UTC' };
@@ -27,6 +27,18 @@ describe('formatDate', () => {
   });
 });
 
+describe('getDomain', () => {
+  it('estrae il dominio e rimuove "www."', () => {
+    expect(getDomain('https://www.github.com/utente/repo')).toBe('github.com');
+    expect(getDomain('https://news.ycombinator.com/item?id=1')).toBe('news.ycombinator.com');
+  });
+
+  it('restituisce una stringa vuota se l\'indirizzo non è valido', () => {
+    expect(getDomain('non è un url')).toBe('');
+    expect(getDomain(undefined)).toBe('');
+  });
+});
+
 describe('normalizeStory', () => {
   const item = {
     id: 27933223,
@@ -43,6 +55,7 @@ describe('normalizeStory', () => {
       id: 27933223,
       title: 'Titolo della news',
       url: 'https://example.com/articolo',
+      domain: 'example.com',
       date: formatDate(TIMESTAMP, UTC),
     });
   });

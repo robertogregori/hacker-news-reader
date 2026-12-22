@@ -25,6 +25,16 @@ export function formatDate(unixSeconds, { locale = 'it-IT', timeZone } = {}) {
   }).format(date);
 }
 
+// Estrae il dominio da un indirizzo, per esempio "https://www.github.com/x" → "github.com".
+// Se l'indirizzo non è valido, new URL() lancia un errore: lo intercetto e restituisco ''.
+export function getDomain(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
 // Trasforma un item dell'API in un oggetto "pulito" con solo i campi che servono alla UI.
 // Restituisce null per gli elementi da non mostrare (inesistenti, cancellati o "morti").
 export function normalizeStory(item, options) {
@@ -32,11 +42,14 @@ export function normalizeStory(item, options) {
     return null;
   }
 
+  // Le news "Ask HN" non hanno un url: in quel caso rimando alla pagina su Hacker News.
+  const url = item.url || `${HN_ITEM_URL}${item.id}`;
+
   return {
     id: item.id,
     title: item.title || '(senza titolo)',
-    // Le news "Ask HN" non hanno un url: in quel caso rimando alla pagina su Hacker News.
-    url: item.url || `${HN_ITEM_URL}${item.id}`,
+    url,
+    domain: getDomain(url),
     date: formatDate(item.time, options),
   };
 }
