@@ -1,0 +1,14 @@
+# Dipendenze installate da npm (si ricreano con "npm install")
+node_modules/
+
+# Output della build di produzione (si ricrea con "npm run build")
+dist/
+
+# Configurazione locale di Vercel
+.vercel/
+
+# File di sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

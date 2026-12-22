@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Le ultime news del mondo tech da Hacker News" />
+    <title>Hacker News Reader</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Hacker News Reader</h1>
+      <p>Le ultime news dal mondo tech</p>
+    </header>
+
+    <main class="container">
+      <!-- Qui JavaScript inserirà le news -->
+      <ul id="news-list" class="news-list"></ul>
+    </main>
+
+    <!-- type="module": il browser (e Vite) tratta il file come modulo ES, quindi possiamo usare import/export -->
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
